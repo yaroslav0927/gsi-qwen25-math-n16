@@ -1,0 +1,110 @@
+{
+  "tilted": [
+    {
+      "rewards": [
+        0.2,
+        0.8
+      ],
+      "target_logprobs": [
+        -2.0,
+        -4.0
+      ],
+      "draft_logprobs": [
+        -3.0,
+        -3.5
+      ],
+      "beta": 20.0
+    },
+    {
+      "rewards": [
+        0.51,
+        0.49,
+        0.7
+      ],
+      "target_logprobs": [
+        -8.0,
+        -7.5,
+        -10.0
+      ],
+      "draft_logprobs": [
+        -8.4,
+        -8.2,
+        -9.0
+      ],
+      "beta": 20.0
+    },
+    {
+      "rewards": [
+        0.0,
+        1.0
+      ],
+      "target_logprobs": [
+        -1.0,
+        -10.0
+      ],
+      "draft_logprobs": [
+        -5.0,
+        -2.0
+      ],
+      "beta": 4.0
+    }
+  ],
+  "softmax": [
+    {
+      "scores": [
+        0.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "scores": [
+        1000.0,
+        1001.0,
+        999.0
+      ]
+    },
+    {
+      "scores": [
+        -500.0,
+        -500.0,
+        -499.0
+      ]
+    }
+  ],
+  "soft_bon": [
+    {
+      "rewards": [
+        0.2,
+        0.3,
+        0.9
+      ],
+      "beta": 20.0
+    },
+    {
+      "rewards": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "beta": 20.0
+    }
+  ],
+  "threshold": [
+    {
+      "value": 0.499999,
+      "threshold": 0.5,
+      "accept": false
+    },
+    {
+      "value": 0.5,
+      "threshold": 0.5,
+      "accept": true
+    },
+    {
+      "value": 0.500001,
+      "threshold": 0.5,
+      "accept": true
+    }
+  ]
+}

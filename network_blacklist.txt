@@ -1,0 +1,32 @@
+# Paper and arXiv mirrors
+arxiv.org/abs/2506.04118
+arxiv.org/pdf/2506.04118
+export.arxiv.org/abs/2506.04118
+export.arxiv.org/pdf/2506.04118
+huggingface.co/papers/2506.04118
+paperswithcode.com/paper/guided-speculative-inference-for-efficient
+
+# Author repository and common source mirrors
+github.com/j-geuter/GSI
+raw.githubusercontent.com/j-geuter/GSI
+api.github.com/repos/j-geuter/GSI
+githubusercontent.com/j-geuter/GSI
+gitlab.com/j-geuter/GSI
+
+# Paper-review/reproduction pages
+openreview.net/forum?id=miNzDqDENd
+openreview.net/pdf?id=miNzDqDENd
+openreview.net/attachment?id=miNzDqDENd
+openreview.net/forum?id=cRTWN5iwiy
+openreview.net/pdf?id=cRTWN5iwiy
+
+# Additional paper/source mirrors
+export.arxiv.org/e-print/2506.04118
+ar5iv.labs.arxiv.org/html/2506.04118
+j-geuter.github.io/assets/pdf/GSI.pdf
+j-geuter.github.io/publications
+catalyzex.com/paper/guided-speculative-inference-for-efficient
+emergentmind.com/papers/2506.04118
+papers.cool/arxiv/2506.04118
+researchtrend.ai/papers/2506.04118
+researchgate.net/publication/392406778

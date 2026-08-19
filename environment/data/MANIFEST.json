@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "assets": [
+    {
+      "id": "draft_model",
+      "kind": "huggingface_model",
+      "repo_id": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "destination": "models/qwen2.5-math-1.5b-instruct",
+      "required": true
+    },
+    {
+      "id": "target_model",
+      "kind": "huggingface_model",
+      "repo_id": "Qwen/Qwen2.5-Math-7B-Instruct",
+      "revision": "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d",
+      "destination": "models/qwen2.5-math-7b-instruct",
+      "required": true
+    },
+    {
+      "id": "reward_model",
+      "kind": "huggingface_model",
+      "repo_id": "Qwen/Qwen2.5-Math-PRM-7B",
+      "revision": "0610740060112df12585d00a1c5f4624d2f59051",
+      "destination": "models/qwen2.5-math-prm-7b",
+      "required": true
+    },
+    {
+      "id": "math500",
+      "kind": "huggingface_dataset",
+      "repo_id": "HuggingFaceH4/MATH-500",
+      "revision": "2cd6fe926f1203a15d19f73c9a329cbe62b806fd",
+      "destination": "datasets/math500.jsonl",
+      "required": true
+    },
+    {
+      "id": "olympiad",
+      "kind": "huggingface_dataset",
+      "repo_id": "Hothan/OlympiadBench",
+      "config": "OE_TO_maths_en_COMP",
+      "revision": "91184b52131e7fc9455fef848035173aea8cc01a",
+      "destination": "datasets/olympiad.jsonl",
+      "required": true
+    },
+    {
+      "id": "minerva",
+      "kind": "huggingface_dataset",
+      "repo_id": "math-ai/minervamath",
+      "revision": "ad41a9f4fe5c12ae951df153543fe408685ad0ed",
+      "destination": "datasets/minerva.jsonl",
+      "required": true
+    }
+  ]
+}

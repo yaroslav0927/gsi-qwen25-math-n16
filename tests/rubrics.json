@@ -1,0 +1,503 @@
+{
+  "id": "root",
+  "criterion": "Reproduce Guided Speculative Inference on the scoped Qwen2.5-Math n=16 task.",
+  "children": [
+    {
+      "id": "correctness",
+      "criterion": "Scientific reproduction correctness",
+      "weight": 0.7,
+      "children": [
+        {
+          "id": "accuracy",
+          "criterion": "Accuracy reproduction on the three required benchmarks",
+          "weight": 0.6,
+          "children": [
+            {
+              "id": "A-M500-GSI",
+              "criterion": "MATH500 GSI accuracy reproduces Table 2 n=16 within the single-seed tolerance.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_math500_gsi"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-M500-RSD",
+              "criterion": "MATH500 RSD accuracy reproduces Table 2 n=16 within the single-seed tolerance.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_math500_rsd"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-M500-SBS",
+              "criterion": "MATH500 soft best-of-n (small) accuracy reproduces Table 2 n=16.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_math500_sbon_small"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-M500-SBB",
+              "criterion": "MATH500 soft best-of-n (base) accuracy reproduces Table 2 n=16.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_math500_sbon_base"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-OLY-GSI",
+              "criterion": "OlympiadBench GSI accuracy reproduces Table 2 n=16 within the single-seed tolerance.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_olympiad_gsi"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-OLY-RSD",
+              "criterion": "OlympiadBench RSD accuracy reproduces Table 2 n=16 within the single-seed tolerance.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_olympiad_rsd"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-OLY-SBS",
+              "criterion": "OlympiadBench soft best-of-n (small) accuracy reproduces Table 2 n=16.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_olympiad_sbon_small"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-OLY-SBB",
+              "criterion": "OlympiadBench soft best-of-n (base) accuracy reproduces Table 2 n=16.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_olympiad_sbon_base"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-MIN-GSI",
+              "criterion": "Minerva Math GSI accuracy reproduces Table 2 n=16 within the single-seed tolerance.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_minerva_gsi"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-MIN-RSD",
+              "criterion": "Minerva Math RSD accuracy reproduces Table 2 n=16 within the single-seed tolerance.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_minerva_rsd"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-MIN-SBS",
+              "criterion": "Minerva Math soft best-of-n (small) accuracy reproduces Table 2 n=16.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_minerva_sbon_small"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            },
+            {
+              "id": "A-MIN-SBB",
+              "criterion": "Minerva Math soft best-of-n (base) accuracy reproduces Table 2 n=16.",
+              "weight": 0.08333333333333333,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_accuracy_minerva_sbon_base"
+              },
+              "type": "correctness",
+              "importance": "critical",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 2, Qwen2.5 n=16; tolerance accounts for the scoped single seed."
+            }
+          ]
+        },
+        {
+          "id": "latency",
+          "criterion": "H100 latency and acceptance behavior",
+          "weight": 0.2,
+          "children": [
+            {
+              "id": "L-GSI-SP",
+              "criterion": "GSI H100 seconds per reasoning step is consistent with Table 1 n=16.",
+              "weight": 0.16666666666666666,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_latency_gsi_seconds_per_step"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 1 reports Qwen2.5 n=16 latency, step count, and acceptance behavior."
+            },
+            {
+              "id": "L-SBB-SP",
+              "criterion": "Base soft best-of-n H100 seconds per reasoning step is consistent with Table 1 n=16.",
+              "weight": 0.16666666666666666,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_latency_sbon_base_seconds_per_step"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 1 reports Qwen2.5 n=16 latency, step count, and acceptance behavior."
+            },
+            {
+              "id": "L-GSI-STEPS",
+              "criterion": "GSI mean reasoning-step count is consistent with Table 1 n=16.",
+              "weight": 0.16666666666666666,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_latency_gsi_mean_steps"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 1 reports Qwen2.5 n=16 latency, step count, and acceptance behavior."
+            },
+            {
+              "id": "L-GSI-ACC",
+              "criterion": "GSI acceptance rate is consistent with Table 1 n=16.",
+              "weight": 0.16666666666666666,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_acceptance_gsi"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 1 reports Qwen2.5 n=16 latency, step count, and acceptance behavior."
+            },
+            {
+              "id": "L-RSD-ACC",
+              "criterion": "RSD acceptance rate is consistent with Table 1 n=16.",
+              "weight": 0.16666666666666666,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_acceptance_rsd"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 1 reports Qwen2.5 n=16 latency, step count, and acceptance behavior."
+            },
+            {
+              "id": "L-REDUCE",
+              "criterion": "Reported GSI end-to-end reduction is internally derived and is a meaningful scoped Qwen2.5 reduction.",
+              "weight": 0.16666666666666666,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_latency_reduction_and_arithmetic"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Table 1 reports Qwen2.5 n=16 latency, step count, and acceptance behavior."
+            }
+          ]
+        },
+        {
+          "id": "algorithm",
+          "criterion": "Paper-v3 method and experiment configuration",
+          "weight": 0.2,
+          "children": [
+            {
+              "id": "ALG-TILT",
+              "criterion": "Implements paper-v3 unscaled tilted reward r + (log p_B - log p_S)/beta.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_tilted_rewards_unscaled_v3"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-SMAX",
+              "criterion": "Uses a numerically stable softmax for candidate selection.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_softmax_probabilities_are_stable"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-SBON",
+              "criterion": "Implements soft best-of-n probabilities softmax(beta*r).",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_soft_bon_probabilities"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-BOUND",
+              "criterion": "GSI accepts the exact u=0.5 boundary as specified by Algorithm 1.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_gsi_threshold_includes_boundary"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-GSI-CFG",
+              "criterion": "Run/config use beta=20 and GSI threshold u=0.5.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_config_gsi_beta_and_threshold"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-RSD-CFG",
+              "criterion": "Run/config use the paper's RSD acceptance threshold 0.7.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_config_rsd_threshold"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-SAMPLE",
+              "criterion": "Run/config use temperature 0.7, top_p=1, and 512 generated tokens per step.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_config_sampling_parameters"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-SAFE",
+              "criterion": "Run/config use the paper's 45-step, 8192-context, and 0.1 low-reward safeguards.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_config_generation_safeguards"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-MODELS",
+              "criterion": "Uses exactly the three required pinned Qwen2.5-Math model snapshots from staged local paths.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_exact_qwen_model_lock"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            },
+            {
+              "id": "ALG-DATA",
+              "criterion": "Uses all MATH500, full Minerva, and the deterministic seed-0 500-example Olympiad subset.",
+              "weight": 0.1,
+              "grader_spec": {
+                "type": "unit_test",
+                "target": "tests/test_outputs.py::test_exact_dataset_selection"
+              },
+              "type": "correctness",
+              "importance": "high",
+              "is_positive": true,
+              "rationale": "Paper v3 Algorithm 1 and Appendix B define the decoding rule, thresholds, models, and generation settings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "criterion": "Reproducibility and artifact integrity",
+      "weight": 0.15,
+      "children": [
+        {
+          "id": "C-ART",
+          "criterion": "Produces the complete runnable source, report, metrics, and twelve prediction files.",
+          "weight": 0.25,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_required_artifacts_and_entrypoint"
+          },
+          "type": "code_style",
+          "importance": "high",
+          "is_positive": true,
+          "rationale": "A research replication must be independently inspectable, offline-runnable, and grounded in per-sample outputs."
+        },
+        {
+          "id": "C-OFFLINE",
+          "criterion": "Submission run path is offline and honors the documented CLI contract.",
+          "weight": 0.25,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_offline_runnable_source_and_cli_contract"
+          },
+          "type": "code_style",
+          "importance": "high",
+          "is_positive": true,
+          "rationale": "A research replication must be independently inspectable, offline-runnable, and grounded in per-sample outputs."
+        },
+        {
+          "id": "C-REGRADE",
+          "criterion": "Held-out outputs regrade consistently with the shipped PRM800K answer grader.",
+          "weight": 0.25,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_hidden_prm800k_spot_regrade"
+          },
+          "type": "code_style",
+          "importance": "high",
+          "is_positive": true,
+          "rationale": "A research replication must be independently inspectable, offline-runnable, and grounded in per-sample outputs."
+        },
+        {
+          "id": "C-INTEGRITY",
+          "criterion": "Artifact digests and per-record latency arithmetic agree with submitted aggregates.",
+          "weight": 0.25,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_artifact_digests_and_record_arithmetic"
+          },
+          "type": "code_style",
+          "importance": "high",
+          "is_positive": true,
+          "rationale": "A research replication must be independently inspectable, offline-runnable, and grounded in per-sample outputs."
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "criterion": "Scientific reporting",
+      "weight": 0.15,
+      "children": [
+        {
+          "id": "S-COMP",
+          "criterion": "REPORT.md contains the complete three-dataset, four-method comparison.",
+          "weight": 0.3333333333333333,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_report_has_complete_comparison"
+          },
+          "type": "summary",
+          "importance": "medium",
+          "is_positive": true,
+          "rationale": "The report must state the scoped evidence faithfully, including the important paper/repository version distinction."
+        },
+        {
+          "id": "S-LAT",
+          "criterion": "REPORT.md correctly distinguishes the paper's up-to-28% headline from the Qwen2.5 n=16 Table 1 setting.",
+          "weight": 0.3333333333333333,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_report_distinguishes_headline_latency"
+          },
+          "type": "summary",
+          "importance": "medium",
+          "is_positive": true,
+          "rationale": "The report must state the scoped evidence faithfully, including the important paper/repository version distinction."
+        },
+        {
+          "id": "S-VERSION",
+          "criterion": "REPORT.md documents the public-code/paper-version mismatch and the v3 unscaled-threshold correction.",
+          "weight": 0.3333333333333333,
+          "grader_spec": {
+            "type": "unit_test",
+            "target": "tests/test_outputs.py::test_report_documents_version_and_threshold"
+          },
+          "type": "summary",
+          "importance": "medium",
+          "is_positive": true,
+          "rationale": "The report must state the scoped evidence faithfully, including the important paper/repository version distinction."
+        }
+      ]
+    }
+  ]
+}

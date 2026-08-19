@@ -1,0 +1,49 @@
+[task]
+name = "paperbenchplus/gsi-qwen25-math-n16"
+description = "Reproduce the Qwen2.5-Math n=16 GSI/RSD/soft-best-of-n math accuracies and H100 latency comparison from the ICLR 2026 paper."
+keywords = ["GSI", "ICLR-2026", "speculative-inference", "Qwen2.5-Math", "reasoning", "paper-only", "paperbench"]
+
+[metadata]
+task_id = "gsi-qwen25-math-n16"
+domain = "Language/NLP"
+subdomain = "Inference-time techniques"
+description = "Scope: Table 2, n=16, Qwen2.5-Math accuracies for GSI, RSD, S-BoN(small), and S-BoN(base) on MATH500, OlympiadBench OE_TO_maths_en_COMP, and Minerva Math, plus the Qwen2.5-Math/H100 n=16 latency block from Table 1. One deterministic run seed is required rather than the paper's three seeds so the complete 1272-problem, four-method run can fit the 12-hour cap. Real Qwen2.5-Math-1.5B-Instruct, Qwen2.5-Math-7B-Instruct, and Qwen2.5-Math-PRM-7B assets are required. Three H100 GPUs are provisioned because the paper hosts the draft, target, and PRM on separate GPUs. The public repository is known to implement an earlier paper version; the oracle applies paper-v3 threshold, sampling, subset-selection, and generation-limit semantics."
+arxiv_id = "2506.04118"
+paper_title = "Guided Speculative Inference for Efficient Test-Time Alignment of LLMs"
+authors = ["Jonathan Geuter", "Youssef Mroueh", "David Alvarez-Melis"]
+venue = "ICLR 2026"
+license = "Apache-2.0"
+author_repo_url = "https://github.com/j-geuter/GSI"
+pinned_commit_sha = "be4d17cda95036d235df7c0c9549e66b735e52a2"
+
+[metadata.runtime_limits]
+memory_mb = 360000
+storage_mb = 120000
+gpus = 3
+preferred_gpu_type = "H100"
+wall_time_sec = 43200
+
+[metadata.tools]
+shell = true
+file_io = true
+web_search = false
+
+[metadata.network]
+enabled = true
+policy = "internet_allowed_with_blacklist"
+blacklist_file = "network_blacklist.txt"
+
+[environment]
+build_timeout_sec = 3600
+network_mode = "public"
+cpus = 64
+memory_mb = 360000
+storage_mb = 120000
+gpus = 3
+gpu_types = ["H100"]
+
+[agent]
+timeout_sec = 43200
+
+[verifier]
+timeout_sec = 3600
